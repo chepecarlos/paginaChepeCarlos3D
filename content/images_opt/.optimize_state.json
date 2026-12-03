@@ -725,7 +725,67 @@
     ],
     "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base-bts/07.Base-bts.webp"
   },
-  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/Base_control_1.png": {
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/pokebola/BasePokebola_1.png": {
+    "mtime_ns": 1796340264905927236,
+    "quality": 72,
+    "size": 1357818,
+    "sizes": [
+      1600,
+      640
+    ],
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/pokebola/BasePokebola_1.webp"
+  },
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/pokebola/BasePokebola_2.png": {
+    "mtime_ns": 1796340265407936155,
+    "quality": 72,
+    "size": 1370265,
+    "sizes": [
+      1600,
+      640
+    ],
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/pokebola/BasePokebola_2.webp"
+  },
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/pokebola/BasePokebola_3.png": {
+    "mtime_ns": 1796340265877944506,
+    "quality": 72,
+    "size": 1274492,
+    "sizes": [
+      1600,
+      640
+    ],
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/pokebola/BasePokebola_3.webp"
+  },
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/pokebola/BasePokebola_4.png": {
+    "mtime_ns": 1796340266398953764,
+    "quality": 72,
+    "size": 1310589,
+    "sizes": [
+      1600,
+      640
+    ],
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/pokebola/BasePokebola_4.webp"
+  },
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/pokebola/BasePokebola_5.png": {
+    "mtime_ns": 1796340266826961370,
+    "quality": 72,
+    "size": 1071746,
+    "sizes": [
+      1600,
+      640
+    ],
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/pokebola/BasePokebola_5.webp"
+  },
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/pokebola/BasePokebola_6.png": {
+    "mtime_ns": 1796340267300969793,
+    "quality": 72,
+    "size": 1141172,
+    "sizes": [
+      1600,
+      640
+    ],
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/pokebola/BasePokebola_6.webp"
+  },
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/spiderman/Base_control_1.png": {
     "mtime_ns": 1795230029183807283,
     "quality": 72,
     "size": 1285230,
@@ -733,9 +793,9 @@
       1600,
       640
     ],
-    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/Base_control_1.webp"
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/spiderman/Base_control_1.webp"
   },
-  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/Base_control_2.png": {
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/spiderman/Base_control_2.png": {
     "mtime_ns": 1795230029677809229,
     "quality": 72,
     "size": 1250887,
@@ -743,9 +803,9 @@
       1600,
       640
     ],
-    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/Base_control_2.webp"
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/spiderman/Base_control_2.webp"
   },
-  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/Base_control_3.png": {
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/spiderman/Base_control_3.png": {
     "mtime_ns": 1795230030151811099,
     "quality": 72,
     "size": 1109038,
@@ -753,9 +813,9 @@
       1600,
       640
     ],
-    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/Base_control_3.webp"
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/spiderman/Base_control_3.webp"
   },
-  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/Base_control_4.png": {
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/spiderman/Base_control_4.png": {
     "mtime_ns": 1795230030638813030,
     "quality": 72,
     "size": 1163800,
@@ -763,9 +823,9 @@
       1600,
       640
     ],
-    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/Base_control_4.webp"
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/spiderman/Base_control_4.webp"
   },
-  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/Base_control_5.png": {
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/spiderman/Base_control_5.png": {
     "mtime_ns": 1795230031107814893,
     "quality": 72,
     "size": 1001636,
@@ -773,9 +833,9 @@
       1600,
       640
     ],
-    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/Base_control_5.webp"
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/spiderman/Base_control_5.webp"
   },
-  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/Base_control_6.png": {
+  "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control/spiderman/Base_control_6.png": {
     "mtime_ns": 1795230031596816846,
     "quality": 72,
     "size": 1207811,
@@ -783,7 +843,7 @@
       1600,
       640
     ],
-    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/Base_control_6.webp"
+    "target": "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images_opt/productos/displays/base_control/spiderman/Base_control_6.webp"
   },
   "home/SudoData/1.Proyectos/1.Oficial/5.ChepeCarlos3D/content/images/productos/displays/base_control_ps5_GTA/ps5_control_gta_1.png": {
     "mtime_ns": 1795223104267386550,

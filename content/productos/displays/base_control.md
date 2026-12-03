@@ -7,16 +7,22 @@ etiquetas: display, soporte, playstation, xbox, nintendo, spiderman
 producto: true
 slug: base-control-ps5-xbox-switch
 precio: $5.00
-imagen: displays/base_control/Base_control_1.png
-galeria: displays/base_control/
+imagen: displays/base_control/spiderman/Base_control_1.png
+galeria: displays/base_control/spiderman
 resumen: Soporte universal para control de PS4/PS5, Xbox o Switch Pro con logo de tu juego o personaje favorito, impreso en 3D.
 id_dolibarr: 61
 variacion:
-  nombre: Personalización
-  lista:
-    - titulo: Original
-    - titulo: Personalizado
-      precio: +$1.00
+  - nombre: Estilo
+    lista:
+      - titulo: Spiderman
+        galeria: displays/base_control/spiderman
+      - titulo: Pokebola
+        galeria: displays/base_control/pokebola
+  - nombre: Personalización
+    lista:
+      - titulo: Original
+      - titulo: Personalizado
+        precio: +$1.00
 autor:
   - nombre: Fatto3D
     link: https://makerworld.com/es/models/1419331-customizable-controller-stand-ps5-xbox-switch-pro
