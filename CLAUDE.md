@@ -54,6 +54,7 @@ publishconf.py                            ← configuración de producción (ext
 2. Descubre automáticamente las imágenes del directorio `gallerydir` y las expone como `article.auto_gallery`.
 3. Expone los filtros Jinja2 `optimized_image` y `optimized_gallery` para servir WebP cuando existen, o la imagen original como fallback. `resolve_thumb()` devuelve la miniatura `.thumb.webp` (tarjetas, miniaturas de galería); úsala en cualquier imagen que se muestre chica.
 4. Parsea `variacion` (front matter YAML anidado, ver más abajo) en `article.variaciones`, resuelve imagen/galería por variación, y calcula `article.price_min`/`price_max`/`price_range` para catálogo.
+5. Genera una página extra por cada opción con foto propia (`<slug>-<opcion>.html`, ej. `base-control-ps5-xbox-switch-pokebola.html`) con su `og:image`, para que la vista previa en WhatsApp/Facebook muestre esa variación. Su canonical apunta a la página principal. El JS de `article.html` cambia la URL a esa página al elegir la opción; las variaciones sin foto van como `?grupo=opcion`.
 
 **Rutas cortas**: en el front matter se puede escribir `galeria: onepiece/luffy/` en lugar de `images/productos/onepiece/luffy/`; el plugin resuelve la ruta completa automáticamente.
 

@@ -1,5 +1,7 @@
+import copy
 import logging
 import re
+import unicodedata
 from datetime import date, datetime
 from pathlib import Path
 
@@ -686,6 +688,61 @@ def enrich_variation_galleries(generator):
             article.metadata["price_range"] = price_range
 
 
+def _slugify(text):
+    """Igual que slugify() del JS de article.html: "Personalización" -> "personalizacion"."""
+    text = unicodedata.normalize("NFD", str(text or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def add_variation_pages(generator):
+    """Prepara una página extra por variación con foto propia.
+
+    WhatsApp/Facebook no ejecutan JS: la vista previa de un enlace sale del
+    og:image del HTML. Para que "base-control-...-pokebola.html" muestre la
+    Pokebola hace falta un HTML aparte con esa imagen. Cada opción guarda su
+    página en "pagina" (sale como data-pagina en el botón) y el JS cambia la
+    URL a esa página al elegirla.
+    """
+    for article in generator.articles:
+        # ponytail: solo el primer grupo con fotos tiene páginas propias; ningún producto tiene dos grupos con fotos
+        group = next(
+            (g for g in getattr(article, "variation_groups", None) or [] if any(o.get("imagen") for o in g.get("opciones") or [])),
+            None,
+        )
+        if not group:
+            continue
+        stem, ext = article.save_as.rsplit(".", 1)
+        article.variation_pages = []
+        for index, option in enumerate(group["opciones"]):
+            if index == 0:
+                option["pagina"] = article.url
+                continue
+            variant = copy.copy(article)
+            variant.override_save_as = variant.override_url = f"{stem}-{_slugify(option['titulo'])}.{ext}"
+            variant.main_url = article.url
+            variant.variante_titulo = option["titulo"]
+            if option.get("imagen"):
+                variant.variation_image = option["imagen"]
+            if option.get("galeria_images"):
+                variant.auto_gallery = option["galeria_images"]
+            option["pagina"] = variant.url
+            article.variation_pages.append(variant)
+
+
+def write_variation_pages(generator, writer):
+    for article in generator.articles:
+        for variant in getattr(article, "variation_pages", []):
+            writer.write_file(
+                variant.save_as,
+                generator.get_template(variant.template),
+                generator.context,
+                article=variant,
+                category=variant.category,
+                url=variant.url,
+                blog=True,
+            )
+
+
 FIRST_IMAGE_PATTERN = re.compile(r'<img[^>]+src=["\']([^"\']+)["\']', re.IGNORECASE)
 
 
@@ -766,6 +823,8 @@ def register():
     signals.article_generator_finalized.connect(add_extra_categories)
     signals.article_generator_finalized.connect(enrich_articles_with_auto_gallery)
     signals.article_generator_finalized.connect(enrich_variation_galleries)
+    signals.article_generator_finalized.connect(add_variation_pages)
+    signals.article_writer_finalized.connect(write_variation_pages)
     signals.article_generator_finalized.connect(extract_first_image)
     signals.article_generator_finalized.connect(insert_product_mentions)
     signals.generator_init.connect(_register_template_helpers)

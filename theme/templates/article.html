@@ -1,4 +1,4 @@
-{% extends "base.html" %} {% block title %}{{ article.title }} — {{ SITENAME }}{% endblock %} {% block description %}{{ article.summary }}{% endblock %} {%- block og_image -%} {%- if article.product
+{% extends "base.html" %} {% block title %}{{ article.title }}{% if article.variante_titulo %} — {{ article.variante_titulo }}{% endif %} — {{ SITENAME }}{% endblock %} {# Las páginas de variación (ver add_variation_pages) apuntan su canonical a la principal para que Google no las vea como duplicadas #}{% block canonical %}{{ SITEURL }}/{{ article.main_url or article.url }}{% endblock %} {% block description %}{{ article.summary }}{% endblock %} {%- block og_image -%} {%- if article.product
 -%} {%- set _og_img = article.variation_image or article.image -%} {%- if not _og_img and article.auto_gallery -%} {%- set _og_img = article.auto_gallery[0] -%} {%- elif not _og_img and
 article.gallery -%} {%- set _og_img = article.gallery.split(',')[0] | trim -%} {%- endif -%} {%- if _og_img -%} {{- SITEURL ~ '/' ~ resolve_image(_og_img) -}} {%- else -%} {{- SITEURL ~
 '/theme/images/logo-whatsapp.svg' -}} {%- endif -%} {%- elif article.first_image -%} {{- SITEURL ~ '/' ~ article.first_image -}} {%- else -%} {{- SITEURL ~ '/theme/images/logo-whatsapp.svg' -}} {%-
@@ -561,7 +561,7 @@ ld.update({'offers': { '@type': 'AggregateOffer', 'url': SITEURL ~ '/' ~ article
         if (active) lines.push(`${group.getAttribute("data-group-name")}: ${active.getAttribute("data-titulo")}`);
       });
       if (priceEl) lines.push(`Precio: ${priceEl.textContent.trim()}`);
-      lines.push(waTail);
+      lines.push(new URL(window.location.pathname + window.location.search, waTail).href);
       const message = lines.join("\n");
       waLink.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
       if (barCta) barCta.href = waLink.href;
@@ -600,9 +600,20 @@ ld.update({'offers': { '@type': 'AggregateOffer', 'url': SITEURL ~ '/' ~ article
       });
     };
 
+    // "Personalización" -> "personalizacion", "Spider Man" -> "spider-man"
+    const slugify = (text) =>
+      (text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    const urlParams = new URLSearchParams(window.location.search);
+
     groupEls.forEach((groupEl) => {
       const options = Array.from(groupEl.querySelectorAll(".variation-option"));
       const selectedLabel = groupEl.querySelector(".variation-selected-label");
+      const groupKey = slugify(groupEl.getAttribute("data-group-name"));
 
       const initialActive = groupEl.querySelector(".variation-option.active");
       if (initialActive) applyExtraFields(initialActive);
@@ -620,6 +631,19 @@ ld.update({'offers': { '@type': 'AggregateOffer', 'url': SITEURL ~ '/' ~ article
           const titulo = option.getAttribute("data-titulo");
           if (selectedLabel) selectedLabel.textContent = titulo;
 
+          // Refleja la elección en la URL (?estilo=pokebola) para compartir la variación exacta.
+          // La primera opción es la de por defecto: se quita del URL para dejarlo limpio.
+          // Si la opción tiene página propia (data-pagina, con su foto para la vista previa de WhatsApp) se usa esa ruta.
+          const params = new URLSearchParams(window.location.search);
+          let path = window.location.pathname;
+          if (option.dataset.pagina) {
+            path = new URL(option.dataset.pagina, document.baseURI).pathname;
+            params.delete(groupKey);
+          } else if (option === options[0]) params.delete(groupKey);
+          else params.set(groupKey, slugify(titulo));
+          const query = params.toString();
+          history.replaceState(null, "", path + (query ? "?" + query : "") + window.location.hash);
+
           recomputeTotal();
           updateWhatsapp();
           applyExtraFields(option);
@@ -632,6 +656,13 @@ ld.update({'offers': { '@type': 'AggregateOffer', 'url': SITEURL ~ '/' ~ article
           }
         });
       });
+
+      // Preselecciona la variación que venga en el enlace compartido
+      const wanted = urlParams.get(groupKey);
+      const match =
+        (wanted && options.find((o) => slugify(o.getAttribute("data-titulo")) === slugify(wanted))) ||
+        options.find((o) => o.dataset.pagina && new URL(o.dataset.pagina, document.baseURI).pathname === window.location.pathname);
+      if (match) match.click();
     });
   })();
 </script>
