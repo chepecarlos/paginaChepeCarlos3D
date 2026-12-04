@@ -5,6 +5,7 @@ import unicodedata
 from datetime import date, datetime
 from pathlib import Path
 
+import yaml
 from pelican import signals
 
 logger = logging.getLogger(__name__)
@@ -817,6 +818,52 @@ def insert_product_mentions(generator):
         article._content = PRODUCT_MENTION_PATTERN.sub(_replace, article._content)
 
 
+RESENA_PATTERN = re.compile(r"\A\s*---\s*\n(.*?)\n---\s*\n?(.*)\Z", re.S)
+
+
+def parse_resena(raw):
+    """Convierte un .md de reseña (encabezado YAML entre --- + texto) en dict.
+
+    Lanza ValueError con un mensaje claro si falta algo indispensable.
+    """
+    m = RESENA_PATTERN.match(raw)
+    if not m:
+        raise ValueError("falta el encabezado YAML entre líneas ---")
+    try:
+        meta = yaml.safe_load(m.group(1)) or {}
+    except yaml.YAMLError as e:
+        raise ValueError(f"YAML inválido: {e}") from e
+    if not isinstance(meta, dict):
+        raise ValueError("el encabezado YAML no es un mapa clave: valor")
+    nombre = str(meta.get("nombre") or "").strip()
+    texto = m.group(2).strip()
+    if not nombre:
+        raise ValueError("falta 'nombre'")
+    if not texto:
+        raise ValueError("falta el texto de la reseña")
+    estrellas = meta.get("estrellas")
+    if estrellas is not None:
+        try:
+            estrellas = min(5, max(0, int(estrellas)))
+        except (TypeError, ValueError):
+            raise ValueError(f"'estrellas' debe ser un número de 0 a 5, no {estrellas!r}") from None
+    return {**meta, "nombre": nombre, "texto": texto, "estrellas": estrellas}
+
+
+def load_resenas(generator):
+    """Carga content/resenas/*.md en RESENAS, en orden de nombre de archivo.
+
+    Una reseña mal escrita se omite con un aviso en vez de romper el build.
+    """
+    resenas = []
+    for f in sorted((Path(generator.settings["PATH"]) / "resenas").glob("*.md")):
+        try:
+            resenas.append(parse_resena(f.read_text(encoding="utf-8-sig")))
+        except ValueError as e:
+            logger.warning("Reseña omitida %s: %s", f.name, e)
+    generator.context["RESENAS"] = resenas
+
+
 def register():
     signals.readers_init.connect(register_reader_aliases)
     signals.content_object_init.connect(normalize_bilingual_metadata)
@@ -828,3 +875,21 @@ def register():
     signals.article_generator_finalized.connect(extract_first_image)
     signals.article_generator_finalized.connect(insert_product_mentions)
     signals.generator_init.connect(_register_template_helpers)
+    signals.article_generator_init.connect(load_resenas)
+
+
+if __name__ == "__main__":
+    # ponytail: autoprueba mínima de parse_resena; correr con `uv run python plugins/auto_gallery.py`
+    r = parse_resena("\n---\nnombre: Ana\nestrellas: '4'\n---\nMuy bien\n")
+    assert (r["nombre"], r["estrellas"], r["texto"]) == ("Ana", 4, "Muy bien"), r
+    assert parse_resena("---\nnombre: B\nestrellas: 9\n---\nx")["estrellas"] == 5
+    assert parse_resena("---\nnombre: B\n---\nx --- y")["texto"] == "x --- y"
+    assert parse_resena("---\nnombre: B\n---\nx")["estrellas"] is None
+    for malo in ["sin encabezado", "---\nestrellas: 5\n---\nx", "---\nnombre: B\n---\n",
+                 "---\nnombre: B\nestrellas: cinco\n---\nx", "---\n- lista\n---\nx"]:
+        try:
+            parse_resena(malo)
+        except ValueError:
+            continue
+        raise AssertionError(f"debió fallar: {malo!r}")
+    print("parse_resena OK")

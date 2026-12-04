@@ -106,6 +106,95 @@
 </section>
 {% endif %} {% endif %}
 
+<!-- ── RESEÑAS (Google Maps) ─────────────────────────────── -->
+{% if RESENAS %}
+<section class="reviews-section" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="reviews-head">
+      <h2 class="section-title-home" id="reviews-title">Lo que dicen nuestros clientes</h2>
+      <p class="reviews-source">
+        <span class="reviews-source-stars" aria-hidden="true">★★★★★</span>
+        {% if GOOGLE_MAPS_URL %}
+        <a href="{{ GOOGLE_MAPS_URL }}" target="_blank" rel="noopener" aria-label="Reseñas de clientes en Google Maps (se abre en otra pestaña)">Reseñas de clientes en Google Maps <span aria-hidden="true">&nearr;</span></a>
+        {% else %}
+        Reseñas de clientes en Google Maps
+        {% endif %}
+      </p>
+    </div>
+    <div class="reviews-carousel">
+      <button type="button" class="reviews-nav reviews-prev" aria-label="Reseña anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="reviews-track" tabindex="0" role="group" aria-label="Reseñas de clientes">
+        {# La fecha solo aporta si cambia entre reseñas; repetida en todas es ruido #}
+        {% set fechas_distintas = RESENAS|map(attribute='fecha')|unique|list|length > 1 %}
+        {% for r in RESENAS %}
+        <figure class="review-card">
+          {% if r.estrellas is not none %}
+          <div class="review-stars" role="img" aria-label="{{ r.estrellas }} de 5 estrellas">{{ '★' * r.estrellas }}{{ '☆' * (5 - r.estrellas) }}</div>
+          {% endif %}
+          <blockquote class="review-text">“{{ r.texto|e }}”</blockquote>
+          <figcaption class="review-author">
+            <span class="review-avatar" aria-hidden="true">{{ r.nombre[0]|e }}</span>
+            <span class="review-author-name"><strong>{{ r.nombre|e }}</strong>{% if fechas_distintas and r.fecha %}<br /><small>{{ r.fecha|e }}</small>{% endif %}</span>
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      <button type="button" class="reviews-nav reviews-next" aria-label="Reseña siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <div class="reviews-dots" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.querySelector('.reviews-carousel');
+    var track = root.querySelector('.reviews-track');
+    var cards = track.children;
+    var dotsBox = root.querySelector('.reviews-dots');
+    var prev = root.querySelector('.reviews-prev');
+    var next = root.querySelector('.reviews-next');
+    var step = function () { return cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth; };
+    // Posiciones = tarjetas que pueden quedar primeras (5 reseñas con 3 visibles → 3 posiciones)
+    var pages = function () { return Math.max(1, cards.length - Math.round(track.clientWidth / step()) + 1); };
+    var current = function () { return Math.round(track.scrollLeft / step()); };
+    // Clics rápidos: mientras el scroll suave va en camino, se cuenta desde el destino, no desde la posición intermedia
+    var target = 0, lastGo = 0;
+    var go = function (i) {
+      target = Math.max(0, Math.min(pages() - 1, i));
+      lastGo = Date.now();
+      track.scrollTo({ left: target * step() });
+    };
+    var base = function () { return Date.now() - lastGo < 700 ? target : current(); };
+    // aria-disabled (no disabled) para que el foco del teclado no se pierda al llegar a un extremo
+    var setOff = function (btn, off) { btn.setAttribute('aria-disabled', off ? 'true' : 'false'); };
+    var isOff = function (btn) { return btn.getAttribute('aria-disabled') === 'true'; };
+
+    function render() {
+      var n = pages(), i = Math.min(current(), n - 1);
+      root.classList.toggle('is-static', n < 2);
+      if (dotsBox.children.length !== n) {
+        dotsBox.innerHTML = '';
+        for (var k = 0; k < n; k++) {
+          var d = document.createElement('button');
+          d.type = 'button';
+          d.tabIndex = -1;
+          d.onclick = go.bind(null, k);
+          dotsBox.appendChild(d);
+        }
+      }
+      for (var j = 0; j < n; j++) dotsBox.children[j].classList.toggle('is-active', j === i);
+      setOff(prev, i <= 0);
+      setOff(next, i >= n - 1);
+    }
+
+    prev.onclick = function () { if (!isOff(prev)) go(base() - 1); };
+    next.onclick = function () { if (!isOff(next)) go(base() + 1); };
+    track.addEventListener('scroll', render, { passive: true });
+    window.addEventListener('resize', render);
+    render();
+  })();
+</script>
+{% endif %}
+
 <!-- ── CTA FINAL ────────────────────────────────────────────── -->
 <section class="home-cta-section">
   <div class="container">

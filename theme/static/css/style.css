@@ -18,6 +18,8 @@
     --color-border: #c8e0e0;
     --color-white: #ffffff;
     --color-price: #9c6300;
+    --color-star: #c27c00;
+    /* Estrellas: dorado con ≥3:1 sobre blanco y --color-light */
     /* Ámbar tostado: el #f2b134 solo pasa contraste sobre fondos oscuros */
     --color-tech: #19d3da;
 
@@ -2334,6 +2336,247 @@ mark {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* ============================================================
+   Reseñas (Home)
+   ============================================================ */
+.reviews-section {
+    background: var(--color-light);
+    padding: 72px 0;
+}
+
+.reviews-head {
+    margin-bottom: 28px;
+}
+
+.reviews-head .section-title-home {
+    margin-bottom: 20px;
+}
+
+.reviews-source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    color: var(--color-dark);
+    font-weight: 700;
+}
+
+.reviews-source-stars {
+    color: var(--color-star);
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+}
+
+.reviews-source a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: color var(--transition);
+}
+
+.reviews-source a:hover {
+    color: var(--color-primary-h);
+    text-decoration-thickness: 2px;
+}
+
+/* Grid: tarjetas arriba y fila de controles (‹ puntos ›) debajo, alineada a
+   los bordes de las tarjetas. En pantallas anchas las flechas pasan al margen. */
+.reviews-carousel {
+    display: grid;
+    grid-template-columns: 48px 1fr 48px;
+    grid-template-areas:
+        "track track track"
+        "prev  dots  next";
+    row-gap: 24px;
+}
+
+.reviews-track {
+    grid-area: track;
+    min-width: 0;
+    display: flex;
+    align-items: flex-start; /* cada tarjeta a su altura natural: sin huecos en reseñas cortas */
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 4px 2px 12px;
+}
+
+.reviews-track::-webkit-scrollbar {
+    display: none;
+}
+
+.reviews-track > .review-card {
+    flex: 0 0 calc((100% - 48px) / 3);
+    scroll-snap-align: start;
+}
+
+.reviews-nav {
+    align-self: center;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--color-dark);
+    background: var(--color-white);
+    color: var(--color-dark);
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: background var(--transition), color var(--transition), opacity var(--transition);
+}
+
+.reviews-prev {
+    grid-area: prev;
+}
+
+.reviews-next {
+    grid-area: next;
+}
+
+.reviews-nav:hover:not([aria-disabled="true"]) {
+    background: var(--color-dark);
+    color: var(--color-white);
+}
+
+.reviews-nav[aria-disabled="true"] {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.reviews-carousel.is-static .reviews-nav,
+.reviews-carousel.is-static .reviews-dots {
+    display: none;
+}
+
+.reviews-dots {
+    grid-area: dots;
+    align-self: center;
+    display: flex;
+    justify-content: center;
+}
+
+/* Área táctil de 28×28 con el punto visible dibujado dentro */
+.reviews-dots button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    transition: width var(--transition);
+}
+
+.reviews-dots button::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--color-gray);
+    transition: width var(--transition), background var(--transition);
+}
+
+.reviews-dots button.is-active {
+    width: 46px;
+}
+
+.reviews-dots button.is-active::before {
+    width: 28px;
+    background: var(--color-dark);
+}
+
+/* Margen lateral suficiente (≥64px por lado fuera del contenedor de 1152px):
+   flechas a los lados de las tarjetas, centradas en su altura. */
+@media (min-width: 1341px) {
+    .reviews-carousel {
+        grid-template-areas:
+            "prev track next"
+            ".    dots  .";
+        column-gap: 16px;
+        margin-inline: -64px;
+    }
+}
+
+@media (max-width: 900px) {
+    .reviews-track > .review-card {
+        flex-basis: calc((100% - 24px) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    .reviews-track > .review-card {
+        flex-basis: 88%;
+    }
+
+    .reviews-nav {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reviews-track {
+        scroll-behavior: auto;
+    }
+}
+
+.review-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) + 4px);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.review-stars {
+    color: var(--color-star);
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+}
+
+.review-text {
+    overflow-wrap: anywhere;
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px; /* la atribución se separa más de la cita que las estrellas */
+    font-size: 0.92rem;
+}
+
+.review-author-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.review-author small {
+    color: var(--color-gray);
+}
+
+.review-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    flex-shrink: 0;
 }
 
 /* ============================================================

@@ -73,6 +73,11 @@ SOCIAL_LINKS = {
     "facebook": "https://www.facebook.com/profile.php?id=61559249050146",
 }
 
+# Reseñas de Google Maps mostradas en el inicio: un .md por reseña en
+# content/resenas/ (las carga el plugin auto_gallery). Se excluyen de los artículos.
+ARTICLE_EXCLUDES = ["resenas"]
+GOOGLE_MAPS_URL = "https://www.google.com/maps/place/ChepeCarlos3D/data=!4m2!3m1!1s0x0:0xb2ffc29b37f79f7c"
+
 # Feed generation is usually not desired when developing
 FEED_ALL_ATOM = None
 CATEGORY_FEED_ATOM = None

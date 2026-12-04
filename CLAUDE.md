@@ -40,6 +40,7 @@ SITEURL=http://localhost:8000 INSTAGRAM_SYNC=0 docker compose up --build
 
 ```
 content/productos/<categoria>/<slug>.md   ← artículos de productos
+content/resenas/<nn>-<nombre>.md          ← reseñas de Google Maps del inicio (YAML nombre/estrellas/fecha + texto; orden por nombre de archivo; excluidas de artículos)
 content/images/productos/<categoria>/     ← imágenes originales
 content/images_opt/productos/<categoria>/ ← WebP generados por optimize_images.py (foto.webp ≤1600px + foto.thumb.webp ≤640px)
 theme/templates/                          ← plantillas Jinja2 personalizadas
