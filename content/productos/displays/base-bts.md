@@ -1,14 +1,15 @@
 ---
 titulo: Base para figuras de BTS
 fecha: 2026-10-15
+Date: 2026-10-15
 categoria: Display
-etiquetas: display, soporte, base, bts
+etiquetas: display, soporte, base, bts, tinytan, kpop
 producto: true
 slug: base-bts
 precio: $25.00
-imagen: displays/base-bts/01.Base-bts.png
+imagen: displays/base-bts/Base_bts_1.png
 galeria: displays/base-bts/
-resumen: Soporte hecho en 3D para Nintendo Switch
+resumen: Base exhibidora multinivel impresa en 3D para las 7 figuras de TinyTAN/BTS, con logo frontal y opción de personalizar con tu nombre.
 id_dolibarr: 59
 autor: 
   - nombre: R.ai 3D
@@ -23,11 +24,14 @@ variacion:
 
 ## Descripción
 
-¡El escenario definitivo para tu colección de TinyTAN & BTS! 💜✨
-¡Dale a tus figuras el lugar de honor que se merecen! Esta base exhibidora impresa en 3D está diseñada especialmente para lucir las 7 figuras de tu colección de TinyTAN/BTS. Con una estructura multinivel en el icónico color morado, incluye detalles emblemáticos como el logo frontal de TinyTAN.
+¡El escenario perfecto para tu colección de TinyTAN y BTS! 💜✨
+
+Dale a tus figuras el lugar que se merecen. Esta base exhibidora, impresa en 3D, está diseñada para lucir las 7 figuras de TinyTAN/BTS en una estructura de varios niveles, en el icónico color morado y con el logo de TinyTAN al frente.
 
 ## Características
 
 - **Altura:** 9 cm
 - **Ancho:** 28.4 cm
-- **Personalizable:** Puedes personalizarlo con el nombre que desees por tan solo $1 dólar extra.
+- **Capacidad:** 7 figuras de TinyTAN/BTS
+- **Color:** Morado
+- **Personalizable:** agrega el nombre que quieras por solo $1.00 extra.
